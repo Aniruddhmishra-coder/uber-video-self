@@ -7,6 +7,8 @@ const app = express();
 const cookieParser = require('cookie-parser');
 const ConnectToDb = require('./db/db');
 const userRoutes = require('./routes/user.routes');
+//captain
+const captainRoutes = require('./routes/captain.routes');
 ConnectToDb();
 app.use(cors());
 app.use(express.json());
@@ -16,6 +18,10 @@ app.use(cookieParser());
 app.get('/', (req, res) => {
     res.send('Hello World!');
 });
-
+//user
 app.use('/users', userRoutes);
+//captain
+app.use('/captains', captainRoutes);
+
+
 module.exports = app;
